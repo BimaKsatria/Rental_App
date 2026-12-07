@@ -1,47 +1,37 @@
-# Dependencies & Build Artifacts
-/vendor/
-/node_modules/
-/public/build/
-/public/hot
+# Dependensi berat (di-install ulang lewat composer install & npm install)
+/node_modules
+/vendor
+
+# File binary / aset berat yang tidak perlu di repo
+/public/files/*.apk
 /public/storage
-/storage/*.key
+/public/hot
 
-# Laravel Storage & Cache
-/storage/app/public/*
-!/storage/app/public/.gitkeep
-/storage/framework/cache/*
-!/storage/framework/cache/.gitkeep
-/storage/framework/sessions/*
-!/storage/framework/sessions/.gitkeep
-/storage/framework/testing/*
-!/storage/framework/testing/.gitkeep
-/storage/framework/views/*
-!/storage/framework/views/.gitkeep
-/storage/logs/*
-!/storage/logs/.gitkeep
+# File environment & kredensial sensitif
+/.env
+/.env.backup
+/.env.*.local
+/storage/app/google/*.json
 
-# Bootstrap Cache
+# Database lokal (hapus baris di bawah jika ingin menyertakan sqlite kosong)
+/database/*.sqlite
+/database/*.sqlite-journal
+
+# Cache, session, log & hasil generate dokumentasi/build
 /bootstrap/cache/*.php
 !/bootstrap/cache/.gitignore
+/.scribe/endpoints.cache/
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/logs/*.log
+/storage/app/livewire-tmp/*
+/storage/app/private/livewire-tmp/*
 
-# IDE, Editor & OS Files
-.idea/
-.vscode/
+# Editor & OS junk
+.vscode/*
+!.vscode/settings.json
 .DS_Store
 Thumbs.db
-*.swp
-*.swo
-*.log
-
-# Environment & Secrets
-.env
-.env.backup
-.env.production
-.env.local
-.phpunit.result.cache
-Homestead.json
-Homestead.yaml
-npm-debug.log*
-yarn-error.log*
-vite.config.js.timestamp-*
-vite.config.ts.timestamp-*
+tree.txt
